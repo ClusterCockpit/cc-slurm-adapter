@@ -1,0 +1,7 @@
+{
+    "lastRunPath": "/var/lib/cc-slurm-adapter/lastrun",
+    "ccPollInterval": 300,
+    "ccRestSubmitJobs": true,
+    "ccRestUrl": "https://my-cc-backend-instance.example",
+    "ccRestJwt": "REPLACE_WITH_YOUR_JWT"
+}

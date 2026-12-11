@@ -1,0 +1,30 @@
+[Unit]
+Description=cc-slurm-adapter
+Wants=network.target
+After=network.target
+
+[Service]
+User=ccsa
+
+# If this group doesn't exist, or SlurmUser it set to something else on your system
+# please create a systemd override (systemctl edit cc-slurm-adapter.service).
+Group=slurm
+
+Type=simple
+ExecStart=/usr/bin/cc-slurm-adapter -daemon -config /etc/cc-slurm-adapter/config.json
+RuntimeDirectory=cc-slurm-adapter
+RuntimeDirectoryMode=0750
+Restart=on-failure
+RestartSec=15s
+
+ProtectSystem=strict
+NoNewPrivileges=true
+PrivateTmp=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+ProtectHome=true
+ReadWritePaths=/var/lib/cc-slurm-adapter
+
+[Install]
+WantedBy=multi-user.target

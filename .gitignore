@@ -2,5 +2,8 @@
 /cc-slurm-adapter
 /wrapper.sh
 
+# packages
+/dist
+
 # vim swap files
 *.swp

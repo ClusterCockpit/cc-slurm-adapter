@@ -1,0 +1,29 @@
+#!/bin/sh
+
+set -eu
+
+# Create ccsa user
+systemd-sysusers /usr/lib/sysusers.d/cc-slurm-adapter.conf
+
+if command -v sacctmgr > /dev/null 2>&1; then
+    # If Slurm is available, set Slurm operator permissions for ccsa user.
+    # Only do so, if the user isn't already known to Slurm.
+    if ! sacctmgr show user ccsa | grep -q ccsa; then
+	    yes | sacctmgr add user ccsa Account=root AdminLevel=operator
+    fi
+else
+    echo "WARNING: Couldn't find sacctmgr. Not setting ccsa as AdminLevel=operator."
+    echo "         Depending on your installation this may cause no jobs to appear in ClusterCockpit."
+fi
+
+# Create 'home' directory
+mkdir -p /var/lib/cc-slurm-adapter
+chmod 0755 /var/lib/cc-slurm-adapter
+chown ccsa:ccsa /var/lib/cc-slurm-adapter
+
+# Config files contain secrets, so make folder private for ccsa user.
+chmod 0700 /etc/cc-slurm-adapter
+chown -R ccsa:ccsa /etc/cc-slurm-adapter
+
+# Restart service if already running (e.g. when up/downgrading)
+systemctl try-restart cc-slurm-adapter.service 2> /dev/null || true

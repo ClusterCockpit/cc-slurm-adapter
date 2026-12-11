@@ -1,0 +1,33 @@
+name: cc-slurm-adapter
+arch: ${ARCH}
+platform: linux
+version: ${VERSION}
+section: misc
+priority: optional
+maintainer: ClusterCockpit Maintainers <maintainers@clustercockpit.org>
+description: |
+  cc-slurm-adapter is the Slurm integration daemon for the ClusterCockpit
+  suite. Further configuration of this daemon is mandatory.
+homepage: https://github.com/ClusterCockpit/cc-slurm-adapter
+license: MIT
+
+contents:
+  - src: ./cc-slurm-adapter
+    dst: /usr/bin/cc-slurm-adapter
+  - src: ./packaging/cc-slurm-adapter.service
+    dst: /usr/lib/systemd/system/cc-slurm-adapter.service
+  - src: ./packaging/sysusers.d/cc-slurm-adapter.conf
+    dst: /usr/lib/sysusers.d/cc-slurm-adapter.conf
+  - src: ./packaging/config.json
+    dst: /etc/cc-slurm-adapter/config.json
+    type: config|noreplace
+
+overrides:
+  deb:
+    scripts:
+      postinstall: ./packaging/scripts/postinstall
+      preremove: ./packaging/scripts/preremove
+  rpm:
+    scripts:
+      postinstall: ./packaging/scripts/postinstall
+      preremove: ./packaging/scripts/preremove

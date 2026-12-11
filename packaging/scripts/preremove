@@ -1,0 +1,27 @@
+#!/bin/bash
+
+# WARNING: This was written with AI and little care!
+# I'm not really sure if simply deleting stuff and disabling services
+# here is the canonincal way.
+
+set -eu
+
+case "$1" in
+    ""|upgrade|failed-upgrade|deconfigure|1)
+        # Upgrade: leave the service untouched.
+        ;;
+    purge)
+        rm -rf /var/lib/cc-slurm-adapter
+        rm -rf /etc/cc-slurm-adapter
+        # Fallthrough
+        ;&
+    *)
+        # Uninstall: stop and disable the service if the admin had
+        # enabled it. Best effort only.
+        if [ -d /run/systemd/system ]; then
+            systemctl stop cc-slurm-adapter.service >/dev/null 2>&1 || true
+            systemctl disable cc-slurm-adapter.service >/dev/null 2>&1 || true
+            systemctl daemon-reload >/dev/null 2>&1 || true
+        fi
+        ;;
+esac

@@ -202,7 +202,7 @@ Wants=network.target
 After=network.target
 
 [Service]
-User=cc-slurm-adapter
+User=ccsa
 Group=slurm
 ExecStart=/opt/cc-slurm-adapter/cc-slurm-adapter -daemon -config /opt/cc-slurm-adapter/config.json
 WorkingDirectory=/opt/cc-slurm-adapter/
@@ -215,7 +215,7 @@ RestartSec=15s
 WantedBy=multi-user.target
 ```
 
-This service file runs the cc-slurm-adapter daemon as the user `cc-slurm-adapter`.
+This service file runs the cc-slurm-adapter daemon as the user `ccsa`.
 A runtime directory /run/cc-slurm-adapter is created for the PID file and PrEp socket.
 The group is set to `slurm` so that the RuntimeDirectoryMode=0750 will allow the group `slurm` to enter this directory.
 Access from the `slurm` group is only necessary, if the slurmctld Prolog/Epilog hook is used.
@@ -224,11 +224,11 @@ That is because the Prolog/Epilog is executed as the slurm user/group and otherw
 #### Setting cc-slurm-adapter user Slurm permissions
 
 Depending on the Slurm configuration, an arbitrary user may not be allowed to access information from Slurm via `sacct` or `scontrol`.
-Since it is recommended to run cc-slurm-adapter as its own user, this user (e.g. `cc-slurm-adapter`) needs to be given permission.
+Since it is recommended to run cc-slurm-adapter as its own user, this user (e.g. `ccsa`) needs to be given permission.
 You can do this like the following:
 
 ```
-$ sacctmgr add user cc-slurm-adapter Account=root AdminLevel=operator
+$ sacctmgr add user ccsa Account=root AdminLevel=operator
 ```
 
 If your Slurm instance is restricted and the permissions are not given, NO JOBS WILL BE REPORTED!
