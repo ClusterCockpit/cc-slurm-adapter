@@ -758,6 +758,9 @@ func callProcess(argv ...string) (string, error) {
 
 	err := cmd.Run()
 	if err != nil {
+		trace.Debug("failed:")
+		trace.Debug("  stdout: %s", stdout.String())
+		trace.Debug("  stderr: %s", stderr.String())
 		return fmt.Sprintf("stdout: %s, stdout: %s", stdout.String(), stderr.String()), err
 	}
 
